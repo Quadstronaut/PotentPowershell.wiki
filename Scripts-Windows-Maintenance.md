@@ -12,7 +12,7 @@ All scripts in `Scripts/Windows/Maintenance/`. All require administrator privile
 1. Verifies administrator privileges (exits if not admin — does not auto-elevate).
 2. Installs Chocolatey if it is not already installed.
 3. Launches SFC (`sfc /scannow`) and DISM (`dism /Online /Cleanup-Image /RestoreHealth`) as background processes so they run in parallel.
-4. Saves a Chocolatey package inventory to `~/Documents/Chocolatey.txt` (`choco list -lo`).
+4. Saves a Chocolatey package inventory to `~/Documents/Chocolatey.txt` (`choco list --local-only`).
 5. Upgrades all Chocolatey packages (`choco upgrade all -y`).
 6. Upgrades pip if pip is on the PATH.
 7. Queries Windows Update for available updates and installs them. Does **not** force a reboot — it reports whether a reboot may be required.
@@ -28,7 +28,7 @@ All scripts in `Scripts/Windows/Maintenance/`. All require administrator privile
 
 **Notes:**
 - SFC and DISM run in the background — they start immediately (step 3) but their windows are hidden. They may still be running when the Chocolatey and pip steps complete.
-- The inventory save uses `choco list -lo` (not `--local-only`, which is deprecated in Chocolatey v2).
+- The inventory save uses `choco list --local-only` (`-lo` is an alias; both forms work).
 - `choco upgrade all -y` will restart services affected by upgraded packages. Run interactively so you can respond to any prompts Chocolatey passes through.
 - Windows Update via COM (`Microsoft.Update.Session`) installs updates but does not reboot. Result code 3 means "updates installed, reboot may be required."
 
